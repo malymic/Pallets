@@ -2,7 +2,6 @@ import importlib
 import subprocess
 import sys
 
-
 PACKAGES = [
     ("matplotlib", "matplotlib"),
     ("pypdf", "pypdf"),
@@ -12,7 +11,7 @@ PACKAGES = [
 
 
 def ensure_pip() -> bool:
-    """Ověří, zda je k dispozici pip, případně se ho pokusí doplnit přes ensurepip."""
+    """Verify pip is available, or attempt to bootstrap it via ensurepip."""
     try:
         subprocess.run(
             [sys.executable, "-m", "pip", "--version"],
@@ -22,24 +21,24 @@ def ensure_pip() -> bool:
         )
         return True
     except (subprocess.CalledProcessError, FileNotFoundError):
-        print("pip nebyl nalezen, zkouším ho nainstalovat přes ensurepip...")
+        print("pip was not found; attempting to install it via ensurepip...")
         try:
             subprocess.run([sys.executable, "-m", "ensurepip", "--upgrade"], check=True)
             return True
         except Exception as exc:
-            print(f"Chyba: Nepodařilo se zprovoznit pip ({exc}).")
+            print(f"Error: Unable to set up pip ({exc}).")
             return False
 
 
 def install_package(pip_name: str) -> bool:
-    """Nainstaluje jeden balíček pomocí aktuálního interpretu Pythonu."""
-    print(f"\n--- Instaluji: {pip_name} ---")
+    """Install a single package using the active Python interpreter."""
+    print(f"\n--- Installing: {pip_name} ---")
     result = subprocess.run([sys.executable, "-m", "pip", "install", "--upgrade", pip_name])
     return result.returncode == 0
 
 
 def check_tkinter() -> bool:
-    """Ověří dostupnost vestavěného GUI modulu tkinter."""
+    """Check whether the built-in tkinter GUI module is available."""
     try:
         import tkinter  # noqa: F401
         return True
@@ -48,15 +47,15 @@ def check_tkinter() -> bool:
 
 
 def main() -> int:
-    print(f"Použitý Python: {sys.executable}")
+    print(f"Python interpreter: {sys.executable}")
 
     if sys.version_info < (3, 9):
-        print("Upozornění: Doporučená verze Pythonu je 3.9 nebo novější.")
+        print("Warning: Python 3.9 or newer is recommended.")
 
     if not ensure_pip():
         return 1
 
-    print("\nAktualizuji pip...")
+    print("\nUpgrading pip...")
     subprocess.run([sys.executable, "-m", "pip", "install", "--upgrade", "pip"])
 
     failed = []
@@ -64,28 +63,28 @@ def main() -> int:
         if not install_package(pip_name):
             failed.append(pip_name)
 
-    print("\n=== Kontrola nainstalovaných knihoven ===")
+    print("\n=== Verifying installed packages ===")
     for pip_name, import_name in PACKAGES:
         try:
             importlib.import_module(import_name)
             print(f"[OK] {pip_name}")
         except ImportError as exc:
-            print(f"[CHYBA] {pip_name}: {exc}")
+            print(f"[ERROR] {pip_name}: {exc}")
             if pip_name not in failed:
                 failed.append(pip_name)
 
     if check_tkinter():
         print("[OK] tkinter (GUI)")
     else:
-        print("[CHYBA] tkinter není v této instalaci Pythonu dostupný.")
-        print("        Na Linuxu ho doinstalujte např. příkazem: sudo apt install python3-tk")
+        print("[ERROR] tkinter is not available in this Python installation.")
+        print("        On Debian/Ubuntu Linux, install it with: sudo apt install python3-tk")
         failed.append("tkinter")
 
     if failed:
-        print(f"\nInstalace nebyla zcela dokončena. Problémové položky: {', '.join(failed)}")
+        print(f"\nSetup completed with issues. Failed items: {', '.join(failed)}")
         return 1
 
-    print("\nVšechny závislosti jsou připravené. Nyní můžete spustit hlavní skript.")
+    print("\nAll dependencies are ready. You can now run Pallets.pyw.")
     return 0
 
 

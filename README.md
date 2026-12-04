@@ -12,9 +12,9 @@ A Python desktop application for designing wooden pallets, previewing them in 3D
 
 - Multi-Page PDF Drawings: Generates a 3-page PDF combining a vector 3D view (ReportLab) with top, side, and front orthographic views, dimensions, and a summary table (Matplotlib + pypdf).
   
-  ![description](preview/paleta_1500x2500mm_1.png)
-  ![description](preview/paleta_1500x2500mm_2.png)
-  ![description](preview/paleta_1500x2500mm_3.png)
+  ![description](preview/pallet_1500x3000mm_1.png)
+  ![description](preview/pallet_1500x3000mm_2.png)
+  ![description](preview/pallet_1500x3000mm_3.png)
 
 - STEP (.stp) Assembly Export: Exports each individual timber piece as a named part inside a CadQuery assembly (cq.Assembly) for use in CAD software.
 
