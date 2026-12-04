@@ -7,8 +7,8 @@ A Python desktop application for designing wooden pallets, previewing them in 3D
 
 - Live 3D Preview: Renders an isometric 3D preview right inside the GUI.
   
-  ![description](preview/preview01.png)
-  ![description](preview/preview02.png)
+  ![description](preview/preview_pallet01.png)
+  ![description](preview/preview_pallet02.png)
 
 - Multi-Page PDF Drawings: Generates a 3-page PDF combining a vector 3D view (ReportLab) with top, side, and front orthographic views, dimensions, and a summary table (Matplotlib + pypdf).
   
